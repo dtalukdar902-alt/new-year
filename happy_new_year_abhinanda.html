@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b20">
+<title>Happy New Year, Abhinanda ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; overflow: hidden;
+    padding: 22px; color: #fff5fa;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(ellipse at 50% 10%, #51214e 0%, #25112f 42%, #0d0918 100%);
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .card {
+    position: relative; z-index: 1; width: min(100%, 510px); padding: 36px 26px;
+    text-align: center; border: 1px solid rgba(255,210,230,.3); border-radius: 25px;
+    background: rgba(25, 12, 32, .66); backdrop-filter: blur(10px);
+    box-shadow: 0 18px 70px rgba(0,0,0,.35), 0 0 35px rgba(255,105,170,.12);
+    animation: rise 1.2s ease both;
+  }
+  .eyebrow { color: #f7b9d3; letter-spacing: 4px; text-transform: uppercase; font: 11px Arial, sans-serif; }
+  .heart { margin: 16px 0 4px; font-size: 38px; animation: pulse 1.5s infinite; }
+  h1 { margin: 8px 0 12px; font-size: clamp(34px, 9vw, 52px); line-height: 1.1; color: #ffe0ec; text-shadow: 0 0 22px #e65b9a; }
+  h2 { margin: 0 0 22px; font-size: 23px; color: #ffc1d8; font-weight: normal; }
+  p { font-size: 17px; line-height: 1.8; color: #f4e8f0; }
+  .wish { margin-top: 20px; padding: 15px 18px; border-left: 2px solid #ee8db7; background: rgba(255,255,255,.045); border-radius: 0 12px 12px 0; text-align: left; }
+  button {
+    margin-top: 25px; border: 1px solid #ffc1d8; border-radius: 30px; padding: 13px 22px;
+    color: #291126; background: linear-gradient(135deg,#ffd0e2,#ee86b2);
+    font: bold 14px Arial,sans-serif; cursor: pointer; box-shadow: 0 0 22px rgba(238,134,178,.28);
+  }
+  button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  #secret { display: none; margin-top: 22px; color: #ffe0ec; animation: rise .8s ease both; }
+  .signature { margin-top: 24px; color: #d9b9ce; font: 12px Arial,sans-serif; letter-spacing: 1px; }
+  @keyframes pulse { 50% { transform: scale(1.18); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="card">
+  <div class="eyebrow">A little new year wish</div>
+  <div class="heart" aria-hidden="true">❤️</div>
+  <h1>Happy New Year</h1>
+  <h2>Abhinanda ✨</h2>
+  <p>
+    I hope this year brings you countless reasons to smile,
+    peaceful days, beautiful memories, and the courage to
+    follow every dream close to your heart.
+  </p>
+  <div class="wish">
+    May the little things make you happy, may the difficult
+    days make you stronger, and may life surprise you in
+    the loveliest ways.
+  </div>
+  <button type="button" id="reveal">A little message for you 💌</button>
+  <p id="secret">
+    And one small wish from me: I hope you keep smiling
+    and never forget how much happiness you deserve.
+    Take care of yourself. ❤️
+  </p>
+  <div class="signature">WISHING YOU A BEAUTIFUL 2027</div>
+</main>
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let width = 0, height = 0;
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth; height = window.innerHeight;
+  canvas.width = width * dpr; canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+
+function burst() {
+  const x = Math.random() * width;
+  const y = 45 + Math.random() * height * .48;
+  const colors = ['#ffd1e2','#ff8fbd','#ffe6a8','#d9b5ff','#ffffff'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  for (let i = 0; i < 48; i++) {
+    const a = Math.PI * 2 * i / 48;
+    const speed = 1 + Math.random() * 3;
+    particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+                    life:55+Math.random()*20,max:75,color});
+  }
+}
+function animate() {
+  ctx.clearRect(0,0,width,height);
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    p.x += p.vx; p.y += p.vy; p.vy += .018; p.life--;
+    ctx.globalAlpha = Math.max(0,p.life/p.max);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+setInterval(burst, 850); burst(); animate();
+
+document.getElementById('reveal').addEventListener('click', () => {
+  document.getElementById('secret').style.display = 'block';
+  document.getElementById('reveal').textContent = 'A wish, just for you ❤️';
+});
+</script>
+</body>
+</html>
